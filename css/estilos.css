@@ -360,6 +360,8 @@ body::before {
   border: 2px solid rgba(255, 255, 255, .5); background: #fff; color: var(--tinta); min-height: 50px;
 }
 .franjas { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin-bottom: 1.4rem; }
+.ayuda { font-size: .92rem; color: var(--lila-claro); margin: .2rem 0 .6rem; }
+.ayuda.nota { font-size: .82rem; margin-top: .8rem; opacity: .85; }
 .resumen { font-size: 1.1rem; line-height: 1.7; margin-bottom: 1.4rem; }
 .resumen strong { color: #ffd86b; }
 .boton-whatsapp { display: inline-flex; align-items: center; text-decoration: none; }

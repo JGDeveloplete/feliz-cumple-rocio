@@ -218,20 +218,22 @@
         </div>
         <!-- Paso 3 -->
         <div class="paso" data-paso="3" hidden>
-          <p class="pregunta">¿Cuándo te viene bien?</p>
+          <p class="pregunta">¿Qué día te viene bien?</p>
           <label class="campo">Día<input type="date" id="dia"></label>
+          <p class="ayuda">Y si quieres, a qué hora más o menos:</p>
           <div class="franjas" id="franjas">
             <button type="button" data-franja="por la mañana">☀️ Mañana</button>
             <button type="button" data-franja="por la tarde">🌇 Tarde</button>
             <button type="button" data-franja="por la noche">🌙 Noche</button>
           </div>
-          <button class="boton-sec boton-principal" id="confirmar" type="button" disabled>Confirmar</button>
+          <button class="boton-sec boton-principal boton-whatsapp" id="confirmar" type="button" disabled>💬 Mándamelo por WhatsApp</button>
+          <p class="ayuda nota">Se abrirá tu WhatsApp con el mensaje listo para enviarme.</p>
         </div>
         <!-- Paso 4 -->
         <div class="paso" data-paso="4" hidden>
-          <p class="pregunta">¡Hecho! 🎉</p>
+          <p class="pregunta">¡Cita apuntada! 🎉</p>
           <p class="resumen" id="resumen"></p>
-          <a class="boton-sec boton-principal boton-whatsapp" id="enviar" target="_blank" rel="noopener">Enviármelo por WhatsApp</a>
+          <a class="boton-sec boton-principal boton-whatsapp" id="enviar" target="_blank" rel="noopener">💬 Abrir WhatsApp otra vez</a>
           <button class="boton-texto" id="cambiar" type="button">Cambiar algo</button>
         </div>
       </div>

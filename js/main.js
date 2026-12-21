@@ -213,11 +213,12 @@ const dia = $("#dia");
 const hoy = new Date();
 dia.min = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 const confirmar = $("#confirmar");
-const validar = () => (confirmar.disabled = !(cita.dia && cita.franja));
+const validar = () => (confirmar.disabled = !cita.dia);
 dia.addEventListener("input", () => { cita.dia = dia.value; validar(); });
 $("#franjas").addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (!b) return;
+  if (b.classList.contains("activo")) { b.classList.remove("activo"); cita.franja = ""; return; }
   $("#franjas").querySelectorAll("button").forEach((x) => x.classList.toggle("activo", x === b));
   cita.franja = b.dataset.franja;
   validar();
@@ -229,10 +230,13 @@ confirmar.addEventListener("click", () => {
   resumen.innerHTML = "";
   resumen.append("Tenemos una cita: ");
   const plan = document.createElement("strong"); plan.textContent = cita.plan;
-  const cuando = document.createElement("strong"); cuando.textContent = `el ${fecha} ${cita.franja}`;
+  const cuando = document.createElement("strong"); cuando.textContent = `el ${fecha}${cita.franja ? " " + cita.franja : ""}`;
   resumen.append(plan, ", ", cuando, ". 💜");
-  const texto = `¡Sí quiero esa cita! 💜 Me apetece ${cita.plan}, el ${fecha} ${cita.franja}. ¿Hecho?`;
-  $("#enviar").href = `https://wa.me/${TELEFONO}?text=${encodeURIComponent(texto)}`;
+  const texto = `¡Sí quiero esa cita! 💜 Me apetece ${cita.plan}, el ${fecha}${cita.franja ? " " + cita.franja : ""}. ¿Hecho?`;
+  const url = `https://wa.me/${TELEFONO}?text=${encodeURIComponent(texto)}`;
+  $("#enviar").href = url;
+  // Abre WhatsApp directamente (el toque de ella cuenta como gesto, así que no lo bloquea el navegador)
+  window.open(url, "_blank", "noopener");
   lanzar(160);
   irA(4);
 });
