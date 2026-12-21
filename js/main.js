@@ -102,7 +102,7 @@ const contenido = $("#contenido");
 
 $("#botonSorpresa").addEventListener("click", () => {
   if (navigator.vibrate) navigator.vibrate([60, 40, 60]);
-  if (window.musica) musica.iniciar();
+  arrancarMusica();
   lanzar(220);
   portada.classList.add("saliendo");
   setTimeout(() => {
@@ -280,5 +280,56 @@ confirmar.addEventListener("click", () => {
 
 $("#cambiar").addEventListener("click", () => irA(2));
 
-/* ---------- Música ---------- */
-$("#botonMusica").addEventListener("click", () => window.musica && musica.alternar());
+/* ---------- Música: RETRICA (vídeo oficial de YouTube) + cajita de respaldo ---------- */
+const VIDEO = "B1-YKd0_BH4"; // RETRICA - Lucho RK (Video oficial)
+let yt = null, ytListo = false, ytSonando = false, ytUsado = false;
+
+window.onYouTubeIframeAPIReady = () => {
+  yt = new YT.Player("reproductor", {
+    videoId: VIDEO,
+    playerVars: { playsinline: 1, rel: 0, modestbranding: 1 },
+    events: {
+      onReady: () => { ytListo = true; },
+      onStateChange: (e) => {
+        ytSonando = e.data === YT.PlayerState.PLAYING;
+        if (ytSonando) {
+          ytUsado = true;
+          $("#pistaVideo").hidden = true;
+          if (window.musica && musica.sonando()) musica.parar(); // la canción sustituye a la cajita
+        }
+        if (e.data === YT.PlayerState.ENDED) yt.playVideo(); // en bucle
+        pintarBoton();
+      },
+    },
+  });
+};
+
+// Se llama dentro del toque del botón sorpresa (los navegadores exigen un toque para sonar)
+function arrancarMusica() {
+  if (ytListo) {
+    try { yt.playVideo(); } catch (e) {}
+  }
+  // Por si el móvil no deja arrancar el vídeo solo, suena la cajita hasta que ella le dé al play
+  if (window.musica) musica.iniciar();
+  setTimeout(() => { if (!ytSonando) $("#pistaVideo").hidden = false; }, 3000);
+  pintarBoton();
+}
+
+function pintarBoton() {
+  const b = $("#botonMusica");
+  const suena = ytSonando || (window.musica && musica.sonando());
+  b.hidden = false;
+  b.textContent = suena ? "🎵" : "🔇";
+  b.setAttribute("aria-label", suena ? "Silenciar música" : "Poner música");
+  b.classList.toggle("silenciado", !suena);
+}
+window.alCambiarMusica = pintarBoton;
+
+$("#botonMusica").addEventListener("click", () => {
+  if (ytUsado && yt) {
+    if (ytSonando) yt.pauseVideo(); else yt.playVideo();
+  } else if (window.musica) {
+    musica.sonando() ? musica.parar() : musica.iniciar();
+  }
+  pintarBoton();
+});

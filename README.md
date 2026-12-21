@@ -16,4 +16,4 @@ Todas de Wikimedia Commons, licencia [CC BY-SA 4.0](https://creativecommons.org/
 - `zygopetalum.jpg`: [Zygopetalum 'Dunkle Blüte'](https://commons.wikimedia.org/wiki/File:Zygopetalum_%27Dunkle_Bl%C3%BCte%27.jpg), Petar Milošević
 - `detalle.jpg`: [Orchideenblüte 2019-05-21](https://commons.wikimedia.org/wiki/File:Orchiedeenl%C3%BCte_2019-05-21_12-03-31_(C)-PSD.jpg), Ermell
 
-La música (`js/musica.js`) es una melodía original sintetizada con Web Audio.
+Música: RETRICA de Lucho RK, con el reproductor oficial de YouTube (vídeo oficial del artista). `js/musica.js` es una cajita de música original de respaldo por si el móvil no deja arrancar el vídeo solo.

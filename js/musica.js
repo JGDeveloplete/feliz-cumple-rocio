@@ -107,23 +107,14 @@
     sonando = true;
     siguiente = Math.max(siguiente, ctx.currentTime + 0.4);
     bucle();
-    actualizarBoton();
+    if (window.alCambiarMusica) window.alCambiarMusica();
   }
 
   function parar() {
     sonando = false;
     clearTimeout(temporizador);
     if (ctx) ctx.suspend();
-    actualizarBoton();
-  }
-
-  function actualizarBoton() {
-    const b = document.getElementById("botonMusica");
-    if (!b) return;
-    b.hidden = false;
-    b.textContent = sonando ? "🎵" : "🔇";
-    b.setAttribute("aria-label", sonando ? "Silenciar música" : "Poner música");
-    b.classList.toggle("silenciado", !sonando);
+    if (window.alCambiarMusica) window.alCambiarMusica();
   }
 
   document.addEventListener("visibilitychange", () => {
@@ -132,5 +123,5 @@
     else { ctx.resume(); siguiente = Math.max(siguiente, ctx.currentTime + 0.3); }
   });
 
-  window.musica = { iniciar, parar, alternar: () => (sonando ? parar() : iniciar()) };
+  window.musica = { iniciar, parar, sonando: () => sonando };
 })();
