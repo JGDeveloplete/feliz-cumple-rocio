@@ -316,7 +316,7 @@ body::before {
 .marco img { transform: scale(var(--zoom, 1)); }
 @media (min-width: 760px) {
   .trio { gap: 2rem; }
-  .trio .polaroid { width: 240px; }
+  .trio .polaroid { width: 210px; }
 }
 
 /* ---------- Propuesta de cita ---------- */
