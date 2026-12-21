@@ -5,7 +5,10 @@
   --orquidea-oscura: #6e1c5a;
   --rosa: #f3b6dc;
   --oro: #e8a33d;
-  --texto: #4a2342;
+  --texto: #f5e9fb;
+  --lila-claro: #e9c8ff;
+  --morado-fondo: #3b1452;
+  --tinta: #4a2342;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -16,11 +19,18 @@ html, body { min-height: 100%; }
 body {
   font-family: "Quicksand", system-ui, sans-serif;
   color: var(--texto);
-  background: radial-gradient(circle at 20% 10%, #fff 0%, var(--fondo-1) 40%, var(--fondo-2) 100%) fixed;
+  background: var(--morado-fondo);
   overflow-x: hidden;
   -webkit-tap-highlight-color: transparent;
 }
 img { display: block; max-width: 100%; }
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(201, 120, 255, .45) 0%, transparent 45%),
+    radial-gradient(circle at 85% 85%, rgba(229, 87, 155, .35) 0%, transparent 45%),
+    linear-gradient(160deg, #5a1f7d 0%, #3b1452 55%, #2a0d3b 100%);
+}
 
 /* ---------- Colores de orquídea ---------- */
 .o-rosa     { --p: #f7a8d2; --l: #c2307d; --c: #e8a33d; }
@@ -33,7 +43,7 @@ img { display: block; max-width: 100%; }
 /* ---------- Orquídeas de fondo ---------- */
 .decor { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
 .flor {
-  position: absolute; width: 120px; height: 120px; opacity: .5;
+  position: absolute; width: 120px; height: 120px; opacity: .6;
   filter: drop-shadow(0 6px 12px rgba(110, 28, 90, .15));
   animation: mecer 7s ease-in-out infinite;
 }
@@ -66,7 +76,7 @@ img { display: block; max-width: 100%; }
 .pre {
   font-family: "Dancing Script", cursive;
   font-size: clamp(1.7rem, 7vw, 2.6rem);
-  color: var(--orquidea-oscura);
+  color: var(--lila-claro);
 }
 .pista { font-size: 1.4rem; animation: mecer 3s ease-in-out infinite; }
 
@@ -116,12 +126,12 @@ img { display: block; max-width: 100%; }
 .titulo {
   font-family: "Dancing Script", cursive; font-weight: 700;
   font-size: clamp(2.7rem, 12vw, 5.5rem); line-height: 1.05;
-  color: var(--orquidea-oscura);
+  color: #fff;
 }
 .titulo .linea { display: block; font-size: .62em; }
 .titulo .nombre {
   display: inline-block; font-size: 1.25em; padding: 0 .1em;
-  background: linear-gradient(90deg, var(--orquidea), #e05aa5, var(--oro), #9b4fc0, var(--orquidea));
+  background: linear-gradient(90deg, #ffb3e1, #e9c8ff, #ffd86b, #f7a8d2, #ffb3e1);
   background-size: 300% 100%;
   -webkit-background-clip: text; background-clip: text; color: transparent;
   animation: brillo 6s linear infinite;
@@ -132,7 +142,7 @@ img { display: block; max-width: 100%; }
 .bajar {
   margin-top: 2rem; width: 46px; height: 46px; border-radius: 50%;
   display: grid; place-items: center; text-decoration: none;
-  color: #fff; background: var(--orquidea); font-size: 1.3rem;
+  color: var(--morado-fondo); background: #fff; font-size: 1.3rem;
   box-shadow: 0 6px 16px rgba(178, 76, 156, .35);
   animation: rebote 2s ease-in-out infinite;
 }
@@ -141,7 +151,7 @@ img { display: block; max-width: 100%; }
 .seccion { max-width: 980px; margin: 0 auto; padding: 3.5rem 1.1rem; text-align: center; }
 .subtitulo {
   font-family: "Dancing Script", cursive; font-weight: 700;
-  font-size: clamp(2.1rem, 8vw, 3.2rem); color: var(--orquidea-oscura);
+  font-size: clamp(2.1rem, 8vw, 3.2rem); color: #fff;
   margin-bottom: .6rem;
 }
 .texto { max-width: 520px; margin: 0 auto 2rem; line-height: 1.7; }
@@ -164,8 +174,6 @@ img { display: block; max-width: 100%; }
 .pieza { grid-row: span 2; }
 .p-grande { grid-column: span 2; grid-row: span 3; }
 .p-grande img { object-position: 50% 30%; }
-.p-ancha  { grid-column: span 2; grid-row: span 3; }
-.p-ancha img { object-position: 50% 35%; }
 .sello {
   position: absolute; width: 64px; height: 64px; top: -22px; right: -14px;
   filter: drop-shadow(0 4px 8px rgba(0, 0, 0, .2));
@@ -178,7 +186,7 @@ img { display: block; max-width: 100%; }
 }
 
 @media (min-width: 760px) {
-  .collage { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 120px; gap: 1.3rem; }
+  .collage { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 105px; gap: 1.3rem; }
   .collage .pieza { grid-column: span 1; grid-row: span 3; }
   .collage .p-grande { grid-column: span 2; grid-row: span 6; }
   .sello { width: 80px; height: 80px; }
@@ -191,7 +199,7 @@ img { display: block; max-width: 100%; }
 }
 .arbol-velo {
   min-height: 60vh; display: grid; place-items: center; padding: 3rem 1.5rem;
-  background: linear-gradient(180deg, rgba(253, 242, 248, .95) 0%, rgba(110, 28, 90, .25) 30%, rgba(110, 28, 90, .25) 70%, rgba(243, 224, 245, .95) 100%);
+  background: linear-gradient(180deg, #3b1452 0%, rgba(59, 20, 82, .3) 25%, rgba(59, 20, 82, .3) 75%, #3b1452 100%);
 }
 .cita {
   max-width: 560px; text-align: center;
@@ -211,7 +219,7 @@ img { display: block; max-width: 100%; }
 .polaroid img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 3px; }
 .polaroid figcaption {
   position: absolute; left: 0; right: 0; bottom: .55rem;
-  font-family: "Dancing Script", cursive; font-size: 1.25rem;
+  font-family: "Dancing Script", cursive; font-size: 1.25rem; color: var(--tinta);
 }
 @media (min-width: 760px) { .pareja { max-width: 720px; margin: 0 auto; gap: 2.5rem; } }
 
@@ -270,18 +278,19 @@ img { display: block; max-width: 100%; }
 .piso-arriba { width: 140px; height: 44px; background: linear-gradient(#fff 0 30%, var(--rosa) 30%); }
 .piso-arriba svg { position: absolute; width: 34px; height: 34px; left: 50%; top: 10px; transform: translateX(-50%); }
 .piso-abajo { width: 200px; height: 56px; background: linear-gradient(#fff 0 25%, var(--orquidea) 25%); }
-.deseo { font-family: "Dancing Script", cursive; font-size: 1.8rem; color: var(--orquidea-oscura); margin-bottom: .5rem; }
+.deseo { font-family: "Dancing Script", cursive; font-size: 1.8rem; color: var(--lila-claro); margin-bottom: .5rem; }
 
 .acciones { display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; margin: 1rem 0 2rem; }
 .boton-sec {
-  border: 2px solid var(--orquidea); background: #fff; color: var(--orquidea-oscura);
+  border: 2px solid #fff; background: rgba(255, 255, 255, .08); color: #fff;
   font: 700 1rem "Quicksand", sans-serif;
   padding: .8rem 1.4rem; border-radius: 999px; cursor: pointer; min-height: 48px;
   transition: background .2s, color .2s, transform .2s;
 }
-.boton-principal, .boton-sec:hover { background: var(--orquidea); color: #fff; }
+.boton-principal, .boton-sec:hover { background: #fff; color: var(--morado-fondo); }
+.boton-sec:disabled { opacity: .4; cursor: default; }
 .boton-sec:active { transform: scale(.96); }
-.firma { font-family: "Dancing Script", cursive; font-size: 2rem; color: var(--orquidea); }
+.firma { font-family: "Dancing Script", cursive; font-size: 2rem; color: #f7a8d2; margin-top: 2.5rem; }
 
 /* ---------- Visor ---------- */
 .visor {
@@ -298,6 +307,52 @@ img { display: block; max-width: 100%; }
 .visor-flecha { top: 50%; transform: translateY(-50%); }
 .visor-flecha.izq { left: .6rem; }
 .visor-flecha.der { right: .6rem; }
+
+/* ---------- Propuesta de cita ---------- */
+.sobre-flor { width: 84px; height: 84px; display: block; margin: 0 auto .4rem; animation: mecer 4s ease-in-out infinite; }
+.boton-grande { font-size: 1.15rem; padding: 1rem 2rem; animation: latido 2.4s ease-in-out infinite; }
+.tarjeta {
+  max-width: 460px; margin: 1.8rem auto 0; padding: 1.8rem 1.2rem;
+  background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .25);
+  border-radius: 24px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .25);
+  animation: aparecer .6s ease both;
+}
+.paso { animation: aparecer .5s ease both; }
+.pregunta { font-family: "Dancing Script", cursive; font-size: 2.1rem; line-height: 1.2; color: #fff; margin-bottom: 1.2rem; }
+.pregunta small { font-family: "Quicksand", sans-serif; font-size: 1rem; color: var(--lila-claro); }
+.zona-botones { position: relative; height: 200px; display: flex; align-items: center; justify-content: center; gap: 1.2rem; }
+.boton-si, .boton-no { border: none; border-radius: 999px; cursor: pointer; font: 700 1.1rem "Quicksand", sans-serif; min-height: 48px; }
+.boton-si {
+  padding: .9rem 2rem; color: #fff;
+  background: linear-gradient(135deg, #e5579b, #9b4fc0);
+  box-shadow: 0 8px 20px rgba(229, 87, 155, .45);
+  transition: transform .25s ease;
+  transform: scale(var(--crece, 1));
+}
+.boton-no {
+  padding: .7rem 1.4rem; background: rgba(255, 255, 255, .85); color: var(--tinta); white-space: nowrap;
+  transition: left .25s ease, top .25s ease, transform .25s ease;
+}
+.boton-no.huye { position: absolute; transform: translate(-50%, -50%); }
+.planes { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.planes button, .franjas button {
+  border: 2px solid rgba(255, 255, 255, .5); background: rgba(255, 255, 255, .08); color: #fff;
+  border-radius: 14px; padding: .8rem .5rem; min-height: 52px; cursor: pointer;
+  font: 600 .95rem "Quicksand", sans-serif; transition: background .2s, transform .2s;
+}
+.planes button:hover, .franjas button:hover { background: rgba(255, 255, 255, .2); }
+.franjas button.activo { background: #fff; color: var(--morado-fondo); border-color: #fff; }
+.campo { display: flex; flex-direction: column; gap: .4rem; text-align: left; font-weight: 700; margin-bottom: 1rem; }
+.campo input {
+  font: 600 1rem "Quicksand", sans-serif; padding: .8rem 1rem; border-radius: 12px;
+  border: 2px solid rgba(255, 255, 255, .5); background: #fff; color: var(--tinta); min-height: 50px;
+}
+.franjas { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin-bottom: 1.4rem; }
+.resumen { font-size: 1.1rem; line-height: 1.7; margin-bottom: 1.4rem; }
+.resumen strong { color: #ffd86b; }
+.boton-whatsapp { display: inline-flex; align-items: center; text-decoration: none; }
+.boton-texto { display: block; margin: 1rem auto 0; background: none; border: none; color: var(--lila-claro); text-decoration: underline; font: 600 .95rem "Quicksand", sans-serif; cursor: pointer; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

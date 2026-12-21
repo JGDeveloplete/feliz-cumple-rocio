@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>¡Feliz cumpleaños, Rocío! 🌸</title>
+  <title>¡Feliz cumpleaños, Rocío! 💜</title>
   <meta name="description" content="Tengo algo para ti…">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#f7e4f3">
+  <meta name="theme-color" content="#3b1452">
   <meta property="og:title" content="Tengo algo para ti… 🌸">
   <meta property="og:description" content="Pulsa el botón">
   <meta property="og:image" content="https://jgdeveloplete.github.io/feliz-cumple-rocio/fotos/arbol-orquidea.jpg">
@@ -106,9 +106,10 @@
         <span class="nombre">Rocío!</span>
       </h1>
       <p class="mensaje">
-        Hoy el mundo es un poquito más bonito porque es tu día.<br>
-        Que este año te traiga tantas alegrías como flores tiene un jardín de orquídeas,
-        muchos paseos a caballo y mil mimos de tu campeona. 🌸
+        Hay personas que llegan y, sin hacer ruido, lo llenan todo de color.
+        Tú eres de esas.<br><br>
+        Así que hoy quería regalarte algo tan bonito como tú: un jardín de orquídeas,
+        un caballo al galope, tu campeona… y alguna sorpresa más al final. 💜
       </p>
       <a class="bajar" href="#collage" aria-label="Ver más">↓</a>
     </header>
@@ -122,7 +123,6 @@
         <figure class="pieza p-alta" style="--g:-2deg"><img src="fotos/sudadera.jpg" alt="Rocío con la sudadera de la UPV" loading="lazy"><svg class="sello o-lila" aria-hidden="true"><use href="#orquidea"/></svg></figure>
         <figure class="pieza" style="--g:3deg"><img src="fotos/espejo-2.jpg" alt="Rocío posando" loading="lazy"></figure>
         <figure class="pieza p-alta" style="--g:-4deg"><img src="fotos/boxeo.jpg" alt="Rocío con guantes de boxeo" loading="lazy"><span class="etiqueta">🥊 ¿quién se atreve?</span></figure>
-        <figure class="pieza p-ancha" style="--g:2deg"><img src="fotos/baile.jpg" alt="Rocío bailando" loading="lazy"><span class="etiqueta">💃 modo fiesta</span></figure>
       </div>
     </section>
 
@@ -174,7 +174,57 @@
         <button class="boton-sec boton-principal" id="soplar" type="button">🎂 Soplar las velas</button>
         <button class="boton-sec" id="otraVez" type="button">🎉 Más confeti</button>
       </div>
-      <p class="firma">Que cumplas muchísimos más 💗</p>
+    </section>
+
+    <!-- Cita -->
+    <section class="seccion cita-sec" id="cita">
+      <svg class="sobre-flor o-morada" aria-hidden="true"><use href="#orquidea"/></svg>
+      <h2 class="subtitulo">Y una última sorpresa…</h2>
+      <p class="texto">El mejor regalo no cabe en una web. Por eso tengo una propuesta para ti.</p>
+      <button class="boton-sec boton-principal boton-grande" id="abrirCita" type="button">💌 Abrir propuesta</button>
+
+      <div class="tarjeta" id="tarjeta" hidden>
+        <!-- Paso 1 -->
+        <div class="paso" data-paso="1">
+          <p class="pregunta">¿Te vienes a una cita conmigo?</p>
+          <div class="zona-botones" id="zonaBotones">
+            <button class="boton-si" id="botonSi" type="button">¡Sí! 💜</button>
+            <button class="boton-no" id="botonNo" type="button">No</button>
+          </div>
+        </div>
+        <!-- Paso 2 -->
+        <div class="paso" data-paso="2" hidden>
+          <p class="pregunta">¡Sabía que dirías que sí! 🥰<br><small>¿Qué plan te apetece?</small></p>
+          <div class="planes" id="planes">
+            <button type="button" data-plan="unas copas tranquilas">🍷 Unas copas tranquilas</button>
+            <button type="button" data-plan="unos cafés y charlar">☕ Unos cafés y charlar</button>
+            <button type="button" data-plan="un buen sushi">🍣 Sushi</button>
+            <button type="button" data-plan="un paseo al atardecer">🌅 Paseo al atardecer</button>
+            <button type="button" data-plan="un plan con caballos">🐴 Algo con caballos</button>
+            <button type="button" data-plan="lo que tú quieras, sorpréndeme">✨ Sorpréndeme tú</button>
+          </div>
+        </div>
+        <!-- Paso 3 -->
+        <div class="paso" data-paso="3" hidden>
+          <p class="pregunta">¿Cuándo te viene bien?</p>
+          <label class="campo">Día<input type="date" id="dia"></label>
+          <div class="franjas" id="franjas">
+            <button type="button" data-franja="por la mañana">☀️ Mañana</button>
+            <button type="button" data-franja="por la tarde">🌇 Tarde</button>
+            <button type="button" data-franja="por la noche">🌙 Noche</button>
+          </div>
+          <button class="boton-sec boton-principal" id="confirmar" type="button" disabled>Confirmar</button>
+        </div>
+        <!-- Paso 4 -->
+        <div class="paso" data-paso="4" hidden>
+          <p class="pregunta">¡Hecho! 🎉</p>
+          <p class="resumen" id="resumen"></p>
+          <a class="boton-sec boton-principal boton-whatsapp" id="enviar" target="_blank" rel="noopener">Enviármelo por WhatsApp</a>
+          <button class="boton-texto" id="cambiar" type="button">Cambiar algo</button>
+        </div>
+      </div>
+
+      <p class="firma">Que cumplas muchísimos más 💜</p>
     </section>
   </div>
 

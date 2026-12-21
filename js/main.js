@@ -132,3 +132,109 @@ visor.addEventListener("touchend", (e) => {
   if (Math.abs(dx) > 50) abrir(actual + (dx < 0 ? 1 : -1));
   x0 = null;
 });
+
+/* ---------- Propuesta de cita ---------- */
+// Si pones aquí tu número (con prefijo, sin + ni espacios, p. ej. "34600111222"),
+// el WhatsApp se abrirá directamente en tu chat. Vacío = ella elige a quién enviarlo.
+const TELEFONO = "";
+
+const tarjeta = $("#tarjeta");
+const pasos = [...tarjeta.querySelectorAll(".paso")];
+const cita = { plan: "", dia: "", franja: "" };
+
+function irA(n) {
+  pasos.forEach((p) => (p.hidden = p.dataset.paso !== String(n)));
+}
+
+$("#abrirCita").addEventListener("click", (e) => {
+  e.currentTarget.hidden = true;
+  tarjeta.hidden = false;
+  irA(1);
+  tarjeta.scrollIntoView({ behavior: "smooth", block: "center" });
+});
+
+// El "No" se escapa
+const botonNo = $("#botonNo");
+const botonSi = $("#botonSi");
+const zona = $("#zonaBotones");
+const frasesNo = ["No", "¿Seguro? 🥺", "Piénsalo bien…", "Última oportunidad", "No te dejo 😏", "Vale, sí 💜"];
+let intentos = 0;
+
+let ultimaHuida = 0;
+let ultimoHueco = -1;
+const HUECOS = [[.25, .13], [.75, .13], [.25, .87], [.75, .87], [.5, .1], [.5, .9]];
+function huir(e) {
+  if (intentos >= frasesNo.length - 1) return;
+  e.preventDefault();
+  if (Date.now() - ultimaHuida < 350) return;
+  ultimaHuida = Date.now();
+  intentos++;
+  botonNo.textContent = frasesNo[intentos];
+  botonSi.style.setProperty("--crece", 1 + intentos * 0.12);
+  if (intentos === frasesNo.length - 1) {
+    botonNo.classList.add("huye");
+    botonNo.style.left = "50%";
+    botonNo.style.top = "90%";
+    return;
+  }
+  // Salta a uno de los huecos alrededor del "Sí" (nunca encima), distinto del anterior
+  let j;
+  do { j = (Math.random() * HUECOS.length) | 0; } while (j === ultimoHueco);
+  ultimoHueco = j;
+  botonNo.classList.add("huye");
+  botonNo.style.left = HUECOS[j][0] * 100 + "%";
+  botonNo.style.top = HUECOS[j][1] * 100 + "%";
+}
+botonNo.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") huir(e); });
+botonNo.addEventListener("pointerdown", huir);
+botonNo.addEventListener("click", (e) => {
+  if (Date.now() - ultimaHuida < 350) return;
+  if (intentos >= frasesNo.length - 1) decirSi();
+  else huir(e);
+});
+
+function decirSi() {
+  lanzar(220);
+  if (navigator.vibrate) navigator.vibrate([80, 50, 80, 50, 120]);
+  irA(2);
+}
+botonSi.addEventListener("click", decirSi);
+
+// Plan
+$("#planes").addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  cita.plan = b.dataset.plan;
+  irA(3);
+});
+
+// Día y franja
+const dia = $("#dia");
+const hoy = new Date();
+dia.min = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+const confirmar = $("#confirmar");
+const validar = () => (confirmar.disabled = !(cita.dia && cita.franja));
+dia.addEventListener("input", () => { cita.dia = dia.value; validar(); });
+$("#franjas").addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  $("#franjas").querySelectorAll("button").forEach((x) => x.classList.toggle("activo", x === b));
+  cita.franja = b.dataset.franja;
+  validar();
+});
+
+confirmar.addEventListener("click", () => {
+  const fecha = new Date(cita.dia + "T12:00").toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" });
+  const resumen = $("#resumen");
+  resumen.innerHTML = "";
+  resumen.append("Tenemos una cita: ");
+  const plan = document.createElement("strong"); plan.textContent = cita.plan;
+  const cuando = document.createElement("strong"); cuando.textContent = `el ${fecha} ${cita.franja}`;
+  resumen.append(plan, ", ", cuando, ". 💜");
+  const texto = `¡Sí quiero esa cita! 💜 Me apetece ${cita.plan}, el ${fecha} ${cita.franja}. ¿Hecho?`;
+  $("#enviar").href = `https://wa.me/${TELEFONO}?text=${encodeURIComponent(texto)}`;
+  lanzar(160);
+  irA(4);
+});
+
+$("#cambiar").addEventListener("click", () => irA(2));
