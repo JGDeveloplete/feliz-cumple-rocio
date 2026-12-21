@@ -102,6 +102,7 @@ const contenido = $("#contenido");
 
 $("#botonSorpresa").addEventListener("click", () => {
   if (navigator.vibrate) navigator.vibrate([60, 40, 60]);
+  if (window.musica) musica.iniciar();
   lanzar(220);
   portada.classList.add("saliendo");
   setTimeout(() => {
@@ -278,3 +279,6 @@ confirmar.addEventListener("click", () => {
 });
 
 $("#cambiar").addEventListener("click", () => irA(2));
+
+/* ---------- Música ---------- */
+$("#botonMusica").addEventListener("click", () => window.musica && musica.alternar());

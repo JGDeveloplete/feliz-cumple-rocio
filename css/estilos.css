@@ -400,6 +400,18 @@ body::before {
 .boton-whatsapp { display: inline-flex; align-items: center; text-decoration: none; }
 .boton-texto { display: block; margin: 1rem auto 0; background: none; border: none; color: var(--lila-claro); text-decoration: underline; font: 600 .95rem "Quicksand", sans-serif; cursor: pointer; }
 
+/* ---------- Botón de música ---------- */
+.boton-musica {
+  position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 65;
+  width: 50px; height: 50px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .6);
+  background: rgba(59, 20, 82, .75); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  color: #fff; font-size: 1.4rem; cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .3);
+  animation: girar 4s linear infinite;
+}
+.boton-musica.silenciado { animation: none; opacity: .75; }
+@keyframes girar { 50% { transform: scale(1.08) rotate(8deg); } }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
