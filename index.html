@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>¡Feliz cumpleaños, Rocío! 🌸</title>
+  <meta name="description" content="Tengo algo para ti…">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f7e4f3">
+  <meta property="og:title" content="Tengo algo para ti… 🌸">
+  <meta property="og:description" content="Pulsa el botón">
+  <meta property="og:image" content="https://jgdeveloplete.github.io/feliz-cumple-rocio/fotos/arbol-orquidea.jpg">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <!-- ===== Orquídea reutilizable: el color se cambia con clases o-rosa, o-lila… ===== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <radialGradient id="brillo" cx="50%" cy="90%" r="85%">
+        <stop offset="0%" stop-color="#fff" stop-opacity=".95"/>
+        <stop offset="45%" stop-color="#fff" stop-opacity=".35"/>
+        <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="sombra" cx="50%" cy="0%" r="100%">
+        <stop offset="60%" stop-color="#000" stop-opacity="0"/>
+        <stop offset="100%" stop-color="#000" stop-opacity=".18"/>
+      </radialGradient>
+      <g id="petalos">
+        <ellipse cx="0" cy="-24" rx="11" ry="24"/>
+        <ellipse cx="0" cy="-24" rx="11" ry="24" transform="rotate(125)"/>
+        <ellipse cx="0" cy="-24" rx="11" ry="24" transform="rotate(-125)"/>
+        <ellipse cx="0" cy="-22" rx="18" ry="22" transform="rotate(62)"/>
+        <ellipse cx="0" cy="-22" rx="18" ry="22" transform="rotate(-62)"/>
+      </g>
+      <symbol id="orquidea" viewBox="-50 -50 100 100" overflow="visible">
+        <use href="#petalos" style="fill:var(--p,#f3b6dc)"/>
+        <use href="#petalos" fill="url(#sombra)"/>
+        <use href="#petalos" fill="url(#brillo)"/>
+        <path d="M0 2 C 14 4, 16 20, 0 26 C -16 20, -14 4, 0 2 Z" style="fill:var(--l,#c2307d)"/>
+        <path d="M-5 8 C -2 12, 2 12, 5 8" stroke="#fff" stroke-opacity=".6" stroke-width="1.4" fill="none"/>
+        <circle cx="0" cy="0" r="5" fill="#fff6cf"/>
+        <circle cx="0" cy="1" r="2.2" style="fill:var(--c,#e8a33d)"/>
+      </symbol>
+
+      <!-- Bichón maltés -->
+      <symbol id="maltes" viewBox="0 0 120 110">
+        <g fill="#fffdf8" stroke="#eadfd2" stroke-width="1.5">
+          <ellipse cx="60" cy="88" rx="34" ry="20"/>
+          <ellipse cx="24" cy="58" rx="16" ry="28" transform="rotate(14 24 58)"/>
+          <ellipse cx="96" cy="58" rx="16" ry="28" transform="rotate(-14 96 58)"/>
+          <circle cx="60" cy="52" r="34"/>
+          <circle cx="44" cy="24" r="12"/><circle cx="60" cy="19" r="13"/><circle cx="76" cy="24" r="12"/>
+        </g>
+        <path d="M51 12 q9 -6 18 0" stroke="#e5579b" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <circle cx="60" cy="11" r="4" fill="#e5579b"/>
+        <circle cx="47" cy="50" r="4.6" fill="#2b1d22"/><circle cx="73" cy="50" r="4.6" fill="#2b1d22"/>
+        <circle cx="48.5" cy="48.5" r="1.4" fill="#fff"/><circle cx="74.5" cy="48.5" r="1.4" fill="#fff"/>
+        <ellipse cx="60" cy="62" rx="6" ry="4.5" fill="#2b1d22"/>
+        <path d="M60 66 v4 M53 70 q7 6 14 0" stroke="#2b1d22" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <path d="M57 72 q3 9 6 0" fill="#f27da9"/>
+        <circle cx="40" cy="62" r="5" fill="#f7c6d9" opacity=".7"/><circle cx="80" cy="62" r="5" fill="#f7c6d9" opacity=".7"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Orquídeas decorativas de fondo -->
+  <div class="decor" aria-hidden="true">
+    <svg class="flor f1 o-rosa"><use href="#orquidea"/></svg>
+    <svg class="flor f2 o-lila"><use href="#orquidea"/></svg>
+    <svg class="flor f3 o-blanca"><use href="#orquidea"/></svg>
+    <svg class="flor f4 o-morada"><use href="#orquidea"/></svg>
+    <svg class="flor f5 o-amarilla"><use href="#orquidea"/></svg>
+    <svg class="flor f6 o-coral"><use href="#orquidea"/></svg>
+  </div>
+
+  <canvas id="confeti" aria-hidden="true"></canvas>
+
+  <!-- ===== Portada: solo el botón ===== -->
+  <main class="portada" id="portada">
+    <p class="pre">Rocío, tengo algo para ti…</p>
+    <button class="boton-sorpresa" id="botonSorpresa" type="button">
+      <svg class="boton-flor o-blanca" aria-hidden="true"><use href="#orquidea"/></svg>
+      <span>Pulsa aquí</span>
+    </button>
+    <p class="pista">🌸</p>
+  </main>
+
+  <!-- ===== Felicitación ===== -->
+  <div class="contenido" id="contenido" hidden>
+
+    <header class="cabecera">
+      <div class="corona" aria-hidden="true">
+        <svg class="o-rosa"><use href="#orquidea"/></svg>
+        <svg class="o-lila"><use href="#orquidea"/></svg>
+        <svg class="o-blanca"><use href="#orquidea"/></svg>
+        <svg class="o-amarilla"><use href="#orquidea"/></svg>
+        <svg class="o-coral"><use href="#orquidea"/></svg>
+      </div>
+      <h1 class="titulo">
+        <span class="linea">¡Feliz cumpleaños,</span>
+        <span class="nombre">Rocío!</span>
+      </h1>
+      <p class="mensaje">
+        Hoy el mundo es un poquito más bonito porque es tu día.<br>
+        Que este año te traiga tantas alegrías como flores tiene un jardín de orquídeas,
+        muchos paseos a caballo y mil mimos de tu campeona. 🌸
+      </p>
+      <a class="bajar" href="#collage" aria-label="Ver más">↓</a>
+    </header>
+
+    <!-- Collage -->
+    <section class="seccion" id="collage">
+      <h2 class="subtitulo">Tú, en todas tus versiones</h2>
+      <div class="collage">
+        <figure class="pieza p-grande" style="--g:-3deg"><img src="fotos/selfie-orquideas.jpg" alt="Rocío con su funda de orquídeas" loading="lazy"><svg class="sello o-rosa" aria-hidden="true"><use href="#orquidea"/></svg></figure>
+        <figure class="pieza" style="--g:4deg"><img src="fotos/espejo-1.jpg" alt="Rocío en el espejo" loading="lazy"></figure>
+        <figure class="pieza p-alta" style="--g:-2deg"><img src="fotos/sudadera.jpg" alt="Rocío con la sudadera de la UPV" loading="lazy"><svg class="sello o-lila" aria-hidden="true"><use href="#orquidea"/></svg></figure>
+        <figure class="pieza" style="--g:3deg"><img src="fotos/espejo-2.jpg" alt="Rocío posando" loading="lazy"></figure>
+        <figure class="pieza p-alta" style="--g:-4deg"><img src="fotos/boxeo.jpg" alt="Rocío con guantes de boxeo" loading="lazy"><span class="etiqueta">🥊 ¿quién se atreve?</span></figure>
+        <figure class="pieza p-ancha" style="--g:2deg"><img src="fotos/baile.jpg" alt="Rocío bailando" loading="lazy"><span class="etiqueta">💃 modo fiesta</span></figure>
+      </div>
+    </section>
+
+    <!-- Orquídeas en el árbol -->
+    <section class="arbol">
+      <div class="arbol-velo">
+        <p class="cita">“Hasta los árboles se visten de orquídeas para celebrarte.”</p>
+      </div>
+    </section>
+
+    <!-- Caballos -->
+    <section class="seccion caballos">
+      <div class="galope" aria-hidden="true"><span>🐎</span></div>
+      <h2 class="subtitulo">Entre caballos 🐴</h2>
+      <p class="texto">Donde más brillas: con las manos en la crin y el corazón al galope.</p>
+      <div class="pareja">
+        <figure class="polaroid" style="--g:-3deg"><img src="fotos/caballo-negro.jpg" alt="Rocío acariciando un caballo negro" loading="lazy"><figcaption>Cosas bonitas</figcaption></figure>
+        <figure class="polaroid" style="--g:3deg"><img src="fotos/caballo-blanco.jpg" alt="Rocío con un caballo blanco" loading="lazy"><figcaption>Limpito ✨</figcaption></figure>
+      </div>
+      <div class="herraduras" aria-hidden="true">🍀 · 🐴 · 🍀</div>
+    </section>
+
+    <!-- Perrita -->
+    <section class="seccion perrita">
+      <svg class="maltes" aria-hidden="true"><use href="#maltes"/></svg>
+      <h2 class="subtitulo">Y tu campeona 👑</h2>
+      <p class="texto">La bichón maltés más mimada del mundo también te felicita. ¡Guau!</p>
+      <div class="pareja">
+        <figure class="polaroid" style="--g:2deg"><img src="fotos/perrita-campeona.jpg" alt="La perrita de Rocío" loading="lazy"><figcaption>Mi campeona 💗</figcaption></figure>
+        <figure class="polaroid" style="--g:-3deg"><img src="fotos/perrita-sofa.jpg" alt="La perrita en el sofá" loading="lazy"><figcaption>Pidiendo mimos</figcaption></figure>
+      </div>
+      <div class="huellas" aria-hidden="true"><span>🐾</span><span>🐾</span><span>🐾</span><span>🐾</span><span>🐾</span></div>
+    </section>
+
+    <!-- Tarta -->
+    <section class="seccion final">
+      <h2 class="subtitulo">Ahora te toca a ti</h2>
+      <div class="tarta" id="tarta" aria-live="polite">
+        <div class="velas">
+          <span class="vela"><i class="llama"></i></span>
+          <span class="vela"><i class="llama"></i></span>
+          <span class="vela"><i class="llama"></i></span>
+        </div>
+        <div class="piso piso-arriba"><svg class="o-blanca"><use href="#orquidea"/></svg></div>
+        <div class="piso piso-abajo"></div>
+      </div>
+      <p class="deseo" id="deseo" hidden>✨ ¡Pide un deseo, Rocío! ✨</p>
+      <div class="acciones">
+        <button class="boton-sec boton-principal" id="soplar" type="button">🎂 Soplar las velas</button>
+        <button class="boton-sec" id="otraVez" type="button">🎉 Más confeti</button>
+      </div>
+      <p class="firma">Que cumplas muchísimos más 💗</p>
+    </section>
+  </div>
+
+  <!-- Visor de fotos -->
+  <div class="visor" id="visor" hidden>
+    <button class="visor-cerrar" id="visorCerrar" type="button" aria-label="Cerrar">✕</button>
+    <button class="visor-flecha izq" id="visorAnt" type="button" aria-label="Anterior">‹</button>
+    <img id="visorImg" alt="">
+    <button class="visor-flecha der" id="visorSig" type="button" aria-label="Siguiente">›</button>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
