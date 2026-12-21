@@ -352,6 +352,8 @@ body::before {
   border-radius: 14px; padding: .8rem .5rem; min-height: 52px; cursor: pointer;
   font: 600 .95rem "Quicksand", sans-serif; transition: background .2s, transform .2s;
 }
+.planes .destacado { grid-column: span 2; border-color: #ffd86b; background: rgba(255, 216, 107, .15); font-size: 1.1rem; }
+.planes .destacado small { display: block; font-size: .78rem; font-weight: 600; color: var(--lila-claro); margin-top: .2rem; }
 .planes button:hover, .franjas button:hover { background: rgba(255, 255, 255, .2); }
 .franjas button.activo { background: #fff; color: var(--morado-fondo); border-color: #fff; }
 .campo { display: flex; flex-direction: column; gap: .4rem; text-align: left; font-weight: 700; margin-bottom: 1rem; }

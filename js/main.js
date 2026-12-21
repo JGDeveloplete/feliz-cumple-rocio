@@ -140,7 +140,7 @@ const TELEFONO = "34634236124";
 
 const tarjeta = $("#tarjeta");
 const pasos = [...tarjeta.querySelectorAll(".paso")];
-const cita = { plan: "", dia: "", franja: "" };
+const cita = { plan: "", corto: "", dia: "", franja: "" };
 
 function irA(n) {
   pasos.forEach((p) => (p.hidden = p.dataset.paso !== String(n)));
@@ -205,6 +205,7 @@ $("#planes").addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (!b) return;
   cita.plan = b.dataset.plan;
+  cita.corto = b.dataset.corto;
   irA(3);
 });
 
@@ -229,10 +230,10 @@ confirmar.addEventListener("click", () => {
   const resumen = $("#resumen");
   resumen.innerHTML = "";
   resumen.append("Tenemos una cita: ");
-  const plan = document.createElement("strong"); plan.textContent = cita.plan;
+  const plan = document.createElement("strong"); plan.textContent = cita.corto;
   const cuando = document.createElement("strong"); cuando.textContent = `el ${fecha}${cita.franja ? " " + cita.franja : ""}`;
   resumen.append(plan, ", ", cuando, ". 💜");
-  const texto = `¡Sí quiero esa cita! 💜 Me apetece ${cita.plan}, el ${fecha}${cita.franja ? " " + cita.franja : ""}. ¿Hecho?`;
+  const texto = `¡Sí quiero esa cita! 💜 ${cita.plan}, el ${fecha}${cita.franja ? " " + cita.franja : ""}. ¿Hecho?`;
   const url = `https://wa.me/${TELEFONO}?text=${encodeURIComponent(texto)}`;
   $("#enviar").href = url;
   // Abre WhatsApp directamente (el toque de ella cuenta como gesto, así que no lo bloquea el navegador)
