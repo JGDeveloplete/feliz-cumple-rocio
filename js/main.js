@@ -326,8 +326,12 @@ function pintarBoton() {
 window.alCambiarMusica = pintarBoton;
 
 $("#botonMusica").addEventListener("click", () => {
-  if (ytUsado && yt) {
-    if (ytSonando) yt.pauseVideo(); else yt.playVideo();
+  if (ytSonando) {
+    yt.pauseVideo();
+  } else if (ytListo) {
+    try { yt.playVideo(); } catch (e) {}
+    // si el navegador no deja arrancar la canción, la cajita va alternando
+    if (!ytUsado && window.musica) musica.sonando() ? musica.parar() : musica.iniciar();
   } else if (window.musica) {
     musica.sonando() ? musica.parar() : musica.iniciar();
   }

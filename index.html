@@ -114,15 +114,8 @@
         Quería regalarte algo tan bonito como tú: un jardín de orquídeas,
         algunas de las cosas que más quieres… y alguna sorpresa más al final. 💜
       </p>
-      <a class="bajar" href="#banda" aria-label="Ver más">↓</a>
+      <a class="bajar" href="#collage" aria-label="Ver más">↓</a>
     </header>
-
-    <!-- Banda sonora -->
-    <section class="seccion banda" id="banda">
-      <h2 class="subtitulo">Banda sonora de hoy 🎶</h2>
-      <div class="video"><div id="reproductor"></div></div>
-      <p class="ayuda pista-video" id="pistaVideo" hidden>Si no suena sola, dale al play 👆</p>
-    </section>
 
     <!-- Collage -->
     <section class="seccion" id="collage">
@@ -275,6 +268,9 @@
 
   <button class="boton-musica" id="botonMusica" type="button" aria-label="Silenciar música" hidden>🎵</button>
 
+  <!-- Reproductor de la canción, fuera de la vista: solo se oye -->
+  <div class="yt-oculto" aria-hidden="true"><div id="reproductor"></div></div>
+  <p class="pista-musica" id="pistaVideo" hidden>Toca 🎵 para poner la canción</p>
   <script src="https://www.youtube.com/iframe_api" async></script>
   <script src="js/musica.js"></script>
   <script src="js/main.js"></script>
