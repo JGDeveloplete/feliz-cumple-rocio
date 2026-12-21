@@ -94,6 +94,8 @@
   <div class="contenido" id="contenido" hidden>
 
     <header class="cabecera">
+      <span class="diecinueve izq" aria-hidden="true">19</span>
+      <span class="diecinueve der" aria-hidden="true">19</span>
       <div class="corona" aria-hidden="true">
         <svg class="o-rosa"><use href="#orquidea"/></svg>
         <svg class="o-lila"><use href="#orquidea"/></svg>
@@ -105,6 +107,7 @@
         <span class="linea">¡Feliz cumpleaños,</span>
         <span class="nombre">Rocío!</span>
       </h1>
+      <p class="edad">✨ Felices 19 años ✨</p>
       <p class="mensaje">
         Me chivaron que hoy era tu cumple y prometí hacer algo espectacular…
         así que aquí estoy, cumpliendo mi palabra. 😄<br><br>
@@ -149,7 +152,7 @@
     <section class="seccion perrita">
       <svg class="maltes" aria-hidden="true"><use href="#maltes"/></svg>
       <h2 class="subtitulo">Y tu campeona 👑</h2>
-      <p class="texto">Y una bichón maltés que tiene pinta de ser la más mimada del mundo. Seguro que también te felicita. ¡Guau!</p>
+      <p class="texto">Y una pequeña bola de pelo blanca con pinta de ser la reina de la casa. Seguro que también te felicita. ¡Guau!</p>
       <div class="pareja">
         <figure class="polaroid" style="--g:2deg"><img src="fotos/perrita-campeona.jpg" alt="La perrita de Rocío" loading="lazy"><figcaption>Mi campeona 💗</figcaption></figure>
         <figure class="polaroid" style="--g:-3deg"><img src="fotos/perrita-sofa.jpg" alt="La perrita en el sofá" loading="lazy"><figcaption>Pidiendo mimos</figcaption></figure>
@@ -162,13 +165,14 @@
       <h2 class="subtitulo">Ahora te toca a ti</h2>
       <div class="tarta" id="tarta" aria-live="polite">
         <div class="velas">
-          <span class="vela-num" aria-label="19"><i class="llama"></i>1</span>
-          <span class="vela-num"><i class="llama"></i>9</span>
+          <span class="vela"><i class="llama"></i></span>
+          <span class="vela"><i class="llama"></i></span>
+          <span class="vela"><i class="llama"></i></span>
         </div>
         <div class="piso piso-arriba"><svg class="o-blanca"><use href="#orquidea"/></svg></div>
         <div class="piso piso-abajo"></div>
       </div>
-      <p class="deseo" id="deseo" hidden>✨ ¡Pide un deseo, Rocío! Feliz 19 ✨</p>
+      <p class="deseo" id="deseo" hidden>✨ ¡Pide un deseo, Rocío! ✨</p>
       <div class="acciones">
         <button class="boton-sec boton-principal" id="soplar" type="button">🎂 Soplar las velas</button>
         <button class="boton-sec" id="otraVez" type="button">🎉 Más confeti</button>
@@ -224,6 +228,9 @@
             <button type="button" data-franja="por la tarde">🌇 Tarde</button>
             <button type="button" data-franja="por la noche">🌙 Noche</button>
           </div>
+          <label class="campo">¿Quieres añadir algo? <span class="opcional">(opcional)</span>
+            <textarea id="nota" rows="2" maxlength="200" placeholder="Una hora, un sitio, lo que se te ocurra…"></textarea>
+          </label>
           <button class="boton-sec boton-principal boton-whatsapp" id="confirmar" type="button" disabled>💬 Mándamelo por WhatsApp</button>
           <p class="ayuda nota">Se abrirá tu WhatsApp con el mensaje listo para enviarme.</p>
         </div>

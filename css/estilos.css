@@ -138,6 +138,28 @@ body::before {
 }
 @keyframes brillo { to { background-position: 300% 0; } }
 
+.cabecera { position: relative; overflow: hidden; }
+.edad {
+  margin-top: .6rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  font-size: clamp(.85rem, 3.6vw, 1.05rem); color: #ffd86b;
+}
+.diecinueve {
+  position: absolute; top: 18%; z-index: -1;
+  font: 700 clamp(4.5rem, 22vw, 9rem)/1 "Dancing Script", cursive;
+  background: linear-gradient(160deg, #ffd86b, #f7a8d2 60%, #c9a2ec);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  opacity: .5;
+}
+.diecinueve.izq { left: -2%; animation: saltaIzq 1s .9s cubic-bezier(.3, 1.6, .5, 1) both, botar 3s 2s ease-in-out infinite; }
+.diecinueve.der { right: -2%; top: 30%; animation: saltaDer 1s 1.1s cubic-bezier(.3, 1.6, .5, 1) both, botar 3s 2.4s ease-in-out infinite; }
+@keyframes saltaIzq { from { transform: translateX(-120%) rotate(-30deg); opacity: 0; } to { transform: rotate(-12deg); } }
+@keyframes saltaDer { from { transform: translateX(120%) rotate(30deg); opacity: 0; } to { transform: rotate(12deg); } }
+@keyframes botar { 0%, 100% { translate: 0 0; } 50% { translate: 0 -12px; } }
+.campo textarea {
+  font: 600 1rem "Quicksand", sans-serif; padding: .8rem 1rem; border-radius: 12px; resize: vertical;
+  border: 2px solid rgba(255, 255, 255, .5); background: #fff; color: var(--tinta);
+}
+.opcional { font-weight: 400; color: var(--lila-claro); font-size: .85rem; }
 .mensaje { max-width: 560px; margin: 1.4rem auto 0; font-size: 1.08rem; line-height: 1.75; }
 .bajar {
   margin-top: 2rem; width: 46px; height: 46px; border-radius: 50%;

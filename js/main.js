@@ -39,6 +39,31 @@ function lanzar(cantidad = 180, origenY = innerHeight / 2) {
   if (!animando) { animando = true; requestAnimationFrame(paso); }
 }
 
+// Confeti desde las esquinas de abajo, con algún "19" volando
+function lanzarLados(cantidad = 90) {
+  const fuerza = Math.min(innerHeight, 900) / 45;
+  for (let i = 0; i < cantidad; i++) {
+    const izq = i % 2 === 0;
+    const abre = 0.2 + Math.random() * 0.6; // cuánto se inclina hacia el centro
+    const ang = izq ? -(Math.PI / 2 - abre) : -(Math.PI / 2 + abre);
+    const vel = fuerza * (0.6 + Math.random() * 0.6);
+    const texto = Math.random() < 0.18;
+    piezas.push({
+      x: izq ? -10 : innerWidth + 10, y: innerHeight * 0.95,
+      vx: Math.cos(ang) * vel, vy: Math.sin(ang) * vel,
+      w: 6 + Math.random() * 6, h: 8 + Math.random() * 10,
+      rot: texto ? (Math.random() - 0.5) * 0.6 : Math.random() * Math.PI,
+      vr: texto ? (Math.random() - 0.5) * 0.04 : (Math.random() - 0.5) * 0.3,
+      color: COLORES[(Math.random() * COLORES.length) | 0],
+      petalo: !texto && Math.random() < 0.45,
+      texto: texto ? "19" : null,
+      tam: 22 + Math.random() * 18,
+      vida: 0,
+    });
+  }
+  if (!animando) { animando = true; requestAnimationFrame(paso); }
+}
+
 function paso() {
   ctx.clearRect(0, 0, innerWidth, innerHeight);
   for (const p of piezas) {
@@ -52,7 +77,12 @@ function paso() {
     ctx.translate(p.x, p.y);
     ctx.rotate(p.rot);
     ctx.fillStyle = p.color;
-    if (p.petalo) {
+    if (p.texto) {
+      ctx.font = `700 ${p.tam}px "Dancing Script", cursive`;
+      ctx.textAlign = "center";
+      ctx.fillStyle = p.color === "#ffffff" ? "#ffd86b" : p.color;
+      ctx.fillText(p.texto, 0, 0);
+    } else if (p.petalo) {
       ctx.beginPath();
       ctx.ellipse(0, 0, p.w * 0.6, p.h, 0, 0, Math.PI * 2);
       ctx.fill();
@@ -80,6 +110,7 @@ $("#botonSorpresa").addEventListener("click", () => {
     contenido.classList.add("visible");
     scrollTo({ top: 0 });
     setTimeout(() => lanzar(140, innerHeight * 0.35), 350);
+    setTimeout(() => lanzarLados(110), 900);
   }, 600);
 });
 
@@ -91,7 +122,7 @@ $("#soplar").addEventListener("click", (e) => {
   const apagada = tarta.classList.toggle("apagada");
   $("#deseo").hidden = !apagada;
   e.currentTarget.textContent = apagada ? "🕯️ Encender otra vez" : "🎂 Soplar las velas";
-  if (apagada) lanzar(160);
+  if (apagada) { lanzar(140); lanzarLados(80); }
 });
 
 /* ---------- Visor de fotos ---------- */
@@ -226,6 +257,7 @@ $("#franjas").addEventListener("click", (e) => {
 });
 
 confirmar.addEventListener("click", () => {
+  const nota = $("#nota").value.trim();
   const fecha = new Date(cita.dia + "T12:00").toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" });
   const resumen = $("#resumen");
   resumen.innerHTML = "";
@@ -236,7 +268,7 @@ confirmar.addEventListener("click", () => {
   } else {
     resumen.append("Tenemos una cita ", cuando, ", y el plan corre de mi cuenta. 😏💜");
   }
-  const texto = `¡Sí quiero esa cita! 💜 ${cita.plan}, el ${fecha}${cita.franja ? " " + cita.franja : ""}. ¿Hecho?`;
+  const texto = `¡Sí quiero esa cita! 💜 ${cita.plan}, el ${fecha}${cita.franja ? " " + cita.franja : ""}. ¿Hecho?` + (nota ? `\n\n${nota}` : "");
   const url = `https://wa.me/${TELEFONO}?text=${encodeURIComponent(texto)}`;
   $("#enviar").href = url;
   // Abre WhatsApp directamente (el toque de ella cuenta como gesto, así que no lo bloquea el navegador)
