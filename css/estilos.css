@@ -308,6 +308,17 @@ body::before {
 .visor-flecha.izq { left: .6rem; }
 .visor-flecha.der { right: .6rem; }
 
+/* ---------- Cameo ---------- */
+.trio { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2rem 1rem; }
+.trio .polaroid { width: calc(50% - .5rem); }
+.trio .polaroid img { object-position: 50% 30%; }
+.marco { overflow: hidden; border-radius: 3px; }
+.marco img { transform: scale(var(--zoom, 1)); }
+@media (min-width: 760px) {
+  .trio { gap: 2rem; }
+  .trio .polaroid { width: 240px; }
+}
+
 /* ---------- Propuesta de cita ---------- */
 .sobre-flor { width: 84px; height: 84px; display: block; margin: 0 auto .4rem; animation: mecer 4s ease-in-out infinite; }
 .boton-grande { font-size: 1.15rem; padding: 1rem 2rem; animation: latido 2.4s ease-in-out infinite; }
