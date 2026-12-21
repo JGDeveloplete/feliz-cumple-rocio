@@ -205,7 +205,7 @@ $("#planes").addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (!b) return;
   cita.plan = b.dataset.plan;
-  cita.corto = b.dataset.corto;
+  cita.corto = b.dataset.corto || "";
   irA(3);
 });
 
@@ -229,10 +229,13 @@ confirmar.addEventListener("click", () => {
   const fecha = new Date(cita.dia + "T12:00").toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" });
   const resumen = $("#resumen");
   resumen.innerHTML = "";
-  resumen.append("Tenemos una cita: ");
-  const plan = document.createElement("strong"); plan.textContent = cita.corto;
   const cuando = document.createElement("strong"); cuando.textContent = `el ${fecha}${cita.franja ? " " + cita.franja : ""}`;
-  resumen.append(plan, ", ", cuando, ". 💜");
+  if (cita.corto) {
+    const plan = document.createElement("strong"); plan.textContent = cita.corto;
+    resumen.append("Tenemos una cita: ", plan, ", ", cuando, ". 💜");
+  } else {
+    resumen.append("Tenemos una cita ", cuando, ", y el plan corre de mi cuenta. 😏💜");
+  }
   const texto = `¡Sí quiero esa cita! 💜 ${cita.plan}, el ${fecha}${cita.franja ? " " + cita.franja : ""}. ¿Hecho?`;
   const url = `https://wa.me/${TELEFONO}?text=${encodeURIComponent(texto)}`;
   $("#enviar").href = url;

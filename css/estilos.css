@@ -273,6 +273,15 @@ body::before {
   transition: opacity .4s, transform .4s;
 }
 @keyframes titilar { to { transform: translateX(-50%) scale(1.1, .92); } }
+.vela-num {
+  position: relative; display: inline-block; width: 40px; text-align: center;
+  font: 700 3.2rem/1 "Quicksand", sans-serif;
+  background: linear-gradient(180deg, #fff 0%, #f7a8d2 55%, #c9a2ec 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 2px 0 rgba(110, 28, 90, .6));
+  margin-bottom: 2px;
+}
+.vela-num .llama { top: -22px; }
 .tarta.apagada .llama { opacity: 0; transform: translateX(-50%) scale(.2); animation: none; }
 .piso { border-radius: 8px 8px 4px 4px; position: relative; }
 .piso-arriba { width: 140px; height: 44px; background: linear-gradient(#fff 0 30%, var(--rosa) 30%); }
