@@ -136,7 +136,7 @@ visor.addEventListener("touchend", (e) => {
 /* ---------- Propuesta de cita ---------- */
 // Si pones aquí tu número (con prefijo, sin + ni espacios, p. ej. "34600111222"),
 // el WhatsApp se abrirá directamente en tu chat. Vacío = ella elige a quién enviarlo.
-const TELEFONO = "";
+const TELEFONO = "34634236124";
 
 const tarjeta = $("#tarjeta");
 const pasos = [...tarjeta.querySelectorAll(".paso")];
